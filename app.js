@@ -512,7 +512,7 @@ function renderMissions() {
     btn.className = "small-btn";
     btn.textContent = m.claimed ? "受取済み" : (m.achieved ? "うけとる" : "未達成");
     btn.disabled = m.claimed || !m.achieved;
-    btn.addEventListener("click", () => claimMission(m.id));
+    bindPress(btn, () => claimMission(m.id));
     actions.appendChild(btn);
 
     row.appendChild(left);
@@ -593,7 +593,7 @@ function renderCollection() {
     btnEquip.className = "small-btn";
     btnEquip.textContent = (item.itemId === equippedId) ? "装着中" : "つける";
     btnEquip.disabled = item.itemId === equippedId;
-    btnEquip.addEventListener("click", () => equipItem(item.itemId));
+    bindPress(btnEquip, () => equipItem(item.itemId));
     actions.appendChild(btnEquip);
 
     const toggleWrap = document.createElement("label");
@@ -638,7 +638,7 @@ function renderCollection() {
     const btn = document.createElement("button");
     btn.className = "small-btn-ghost";
     btn.textContent = "はずす";
-    btn.addEventListener("click", () => toggleWishlist(id, false));
+    bindPress(btn, () => toggleWishlist(id, false));
     actions.appendChild(btn);
     row.appendChild(left);
     row.appendChild(actions);
@@ -897,9 +897,12 @@ function bindUi() {
     renderAll();
   });
 
-  el("sens").addEventListener("input", () => saveSettings());
-  el("vibe").addEventListener("input", () => saveSettings());
-  el("strength").addEventListener("input", () => saveSettings());
+  const sensEl = el("sens");
+  const vibeEl = el("vibe");
+  const strengthEl = el("strength");
+  sensEl.addEventListener("input", () => saveSettings());
+  vibeEl.addEventListener("input", () => saveSettings());
+  strengthEl.addEventListener("input", () => saveSettings());
 }
 
 function saveSettings() {
